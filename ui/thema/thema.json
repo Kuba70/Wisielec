@@ -1,0 +1,97 @@
+{
+    "button": {
+        "colours": {
+            "normal_bg": "#0284c7",
+            "hovered_bg": "#0369a1",
+            "active_bg": "#075985",
+            "normal_text": "#f8fafc",
+            "hovered_text": "#ffffff",
+            "active_text": "#ffffff",
+            "normal_border": "#38bdf8",
+            "hovered_border": "#7dd3fc",
+            "active_border": "#38bdf8"
+        },
+        "font": {
+            "name": "noto_sans",
+            "size": "18",
+            "bold": "1"
+        },
+        "misc": {
+            "border_width": "2",
+            "shape": "rounded_rectangle",
+            "shape_corner_radius": "8"
+        }
+    },
+    "drop_down_menu": {
+        "colours": {
+            "normal_bg": "#1e293b",
+            "hovered_bg": "#334155",
+            "active_bg": "#334155",
+            "normal_text": "#f1f5f9",
+            "hovered_text": "#38bdf8",
+            "normal_border": "#475569",
+            "hovered_border": "#38bdf8"
+        },
+        "font": {
+            "name": "noto_sans",
+            "size": "15"
+        },
+        "misc": {
+            "border_width": "1",
+            "shape": "rounded_rectangle",
+            "shape_corner_radius": "6"
+        }
+    },
+    "@table_header": {
+        "colours": {
+            "normal_bg": "#0f172a",
+            "text_bg": "#0f172a",
+            "normal_text": "#38bdf8",
+            "normal_border": "#334155"
+        },
+        "font": {
+            "name": "noto_sans",
+            "size": "16",
+            "bold": "1"
+        },
+        "misc": {
+            "border_width": "1",
+            "shape": "rectangle",
+            "text_horiz_alignment": "center"
+        }
+    },
+    "@row_even": {
+        "colours": {
+            "normal_bg": "#1e293b",
+            "text_bg": "#1e293b",
+            "normal_text": "#e2e8f0",
+            "normal_border": "#334155"
+        },
+        "font": {
+            "name": "noto_sans",
+            "size": "15"
+        },
+        "misc": {
+            "border_width": "1",
+            "shape": "rectangle",
+            "text_horiz_alignment": "center"
+        }
+    },
+    "@row_odd": {
+        "colours": {
+            "normal_bg": "#162032",
+            "text_bg": "#162032",
+            "normal_text": "#cbd5e1",
+            "normal_border": "#334155"
+        },
+        "font": {
+            "name": "noto_sans",
+            "size": "15"
+        },
+        "misc": {
+            "border_width": "1",
+            "shape": "rectangle",
+            "text_horiz_alignment": "center"
+        }
+    }
+}
