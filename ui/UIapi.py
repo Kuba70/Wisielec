@@ -11,14 +11,14 @@ class ScreenManager:
 
         self.width = width
         self.height = height
-        self.screen = pygame.display.set_mode(width, height)
+        self.screen = pygame.display.set_mode((width, height))
         pygame.display.set_caption(title)
         self.clock = pygame.time.Clock()
         self.bg_color = (30, 35, 40)
 
         self.gui_manager = pygame_gui.UIManager(width, height)
 
-        self.menu_view = MenuView(UIManager=self.gui_manager, width=widht, height=height)
+        self.menu_view = MenuView(UIManager=self.gui_manager, width=width, height=height)
         self.game_view = GameView(UIManager=self.gui_manager, width=width, height=height)
         self.game_over_view = GameOverView(UIManager=self.gui_manager, width=width, height=height)
 
