@@ -14,7 +14,7 @@ class ScreenManager:
         self.screen = pygame.display.set_mode((width, height))
         pygame.display.set_caption(title)
         self.clock = pygame.time.Clock()
-        self.bg_color = (30, 35, 40)
+        #self.bg_color = (30, 35, 40)
 
         self.gui_manager = pygame_gui.UIManager(width, height)
 
@@ -41,11 +41,10 @@ class ScreenManager:
         lives_left=lives_left, max_lives=max_lives
         )
     
-    def update_game(self, maked_word: str, missed_letters : set(), guessed_letters: set(),
-    lives_left: int, max_lives : int
+    def update_game(self, maked_word: str, errors : int, last_letter : str(), is_correct: bool
     ):
-        if self.current_view is self.fame_view:
-            self.game_view.update_state(masked_word, lives_left, missed)     #  <--- metoda do odswiezania obrazu bez ladowanai okna 
+        if self.current_view is self.game_view:
+            self.current_view.update_state(maked_word=maked_word, errors=errors, last_letter=last_letter, is_correct=is_correct)    
     
     def show_game_over_view(self, scores: int , status: str):
         self.gui_manager.clear_and_reset()
@@ -69,13 +68,28 @@ class ScreenManager:
     def update(self, time_delta: float):
         self.gui_manger.update(time_delta)
 
-    def draw(self):
-        self.screen.fill(self.bg_color)          
+    def draw(self):       
         if self.current_view is not None:
             self.current_view.draw(self.screen)  
 
         self.gui_manager.draw_ui(self.screen)    
-        pygame.display.flip()               
+        pygame.display.flip()
+
+
+    def to_switch(self, state: str()):
+        if state == "Menu":
+            self.current_view.hide()
+            self.current_view = self.menu_view
+            self.current_view.show()
+        elif state == "Game":
+            self.current_view.hide()
+            self.current_view = self.game_view
+            self.current_view.show()
+        elif state == "GameOver":
+            self.current_view.hide()
+            self.current_view = self.game_over_view
+            self.current_view.show()
+
 
     def quit(self) -> None:
         pygame.quit()

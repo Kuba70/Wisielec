@@ -93,5 +93,47 @@
             "shape": "rectangle",
             "text_horiz_alignment": "center"
         }
+    },
+    "@word_label": {
+        "colours": {
+            "normal_text": "#f8fafc"
+        },
+        "font": {
+            "name": "noto_sans",
+            "size": "36",
+            "bold": "1"
+        },
+        "misc": {
+            "text_horiz_alignment": "center",
+            "text_vert_alignment": "center"
+        }
+    },
+    "@category_label": {
+        "colours": {
+            "normal_text": "#38bdf8"
+        },
+        "font": {
+            "name": "noto_sans",
+            "size": "30",
+            "bold": "0"
+        },
+        "misc": {
+            "text_horiz_alignment": "center",
+            "text_vert_alignment": "center"
+        }
+    },
+    "@btn_correct": {
+    "colours": {
+        "disabled_bg": "#15803d",
+        "disabled_text": "#f0fdf4",
+        "disabled_border": "#22c55e"
     }
+},
+"@btn_wrong": {
+    "colours": {
+        "disabled_bg": "#991b1b",
+        "disabled_text": "#fef2f2",
+        "disabled_border": "#ef4444"
+    }
+}
 }

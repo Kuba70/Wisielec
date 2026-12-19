@@ -19,6 +19,7 @@ class MenuView:
         self.anim = Animations()
 
         self.selected_category = None
+        self.ui_elements = list()
 
 
     def build(self, categories: list(), top_scores: list()):
@@ -51,6 +52,9 @@ class MenuView:
             manager=self.gui_manager
             )
         self._set_textbox(top_scores)
+        self.ui_elements.append(self.dropdown_category)
+        self.ui_elements.append(self.btn_start)
+        self.ui_elements.append(self.textbox_scores)
        
 
 
@@ -100,3 +104,13 @@ class MenuView:
             font=self.title_font,
             center=(center_x ,500)
         )
+
+    def hide(self):
+        for element in self.ui_elements:
+            element.hide()
+
+    def show(self):
+        for element in self.ui_elements:
+            element.show()
+
+    

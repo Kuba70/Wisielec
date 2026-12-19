@@ -7,7 +7,7 @@ def is_valid_letter(letter : str) -> bool:
     if not isinstance(letter, str) or len(letter) != 1:
         return False
 
-    return letter.strip().upper() in POLISH_ALPHABET
+    return letter in POLISH_ALPHABET
 
 def format_time(seconds: float) -> str:
 
