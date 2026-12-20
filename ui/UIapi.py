@@ -16,41 +16,31 @@ class ScreenManager:
         self.clock = pygame.time.Clock()
         #self.bg_color = (30, 35, 40)
 
-        self.gui_manager = pygame_gui.UIManager(width, height)
+        self.gui_manager = pygame_gui.UIManager((width, height), "./ui/thema/thema.json")
 
-        self.menu_view = MenuView(UIManager=self.gui_manager, width=width, height=height)
-        self.game_view = GameView(UIManager=self.gui_manager, width=width, height=height)
-        self.game_over_view = GameOverView(UIManager=self.gui_manager, width=width, height=height)
+        self.menu_view = MenuView(UIManager=self.gui_manager, screen=self.screen, width=width, height=height)
+        self.game_view = GameView(UIManager=self.gui_manager, screen=self.screen, width=width, height=height)
+        self.game_over_view = GameOverView(UIManager=self.gui_manager, screen=self.screen, width=width, height=height)
 
         self.current_view = None
-    
-    def show_menu(self, categories: list() ,top_scores : list() ):
-        self.gui_manager.clear_and_reset()  # <---  Metoda pygame_gui do czyszczenia okna
+
+    def build_menu_view(self, top_scores: list[str], categories: list[str]):
+        self.menu_view.build(top_scores=top_scores, categories=categories)
         self.current_view = self.menu_view
 
-        self.currnet_view.build(categories=categories , top_scores=top_scores)
-
-    def show_game_view(
-        self, maked_word: str, missed_letters : set(), guessed_letters: set(),
-    lives_left: int, max_lives : int
-    ):
-        self.gui_manager.clear_and_reset()
+    def build_game_view(self):
+        self.game_view.build()
         self.current_view = self.game_view
-        
-        self.current_view.bulid(maked_word=maked_word, missed_letters=missed_letters, guessed_letters=guessed_letters,
-        lives_left=lives_left, max_lives=max_lives
-        )
+
+    def build_game_over_view(self):
+        self.game_over_view.build()
+        self.current_view = self.game_over_view
+
     
-    def update_game(self, maked_word: str, errors : int, last_letter : str(), is_correct: bool
+    def update_game(self, maked_word: str, errors : int, last_letter : str, is_correct: bool
     ):
         if self.current_view is self.game_view:
             self.current_view.update_state(maked_word=maked_word, errors=errors, last_letter=last_letter, is_correct=is_correct)    
-    
-    def show_game_over_view(self, scores: int , status: str):
-        self.gui_manager.clear_and_reset()
-        self.current_view = self.game_over_view
-
-        self.current_view.build(scores=scores, status=status)
     
 
     def tick(self, fps: int = 60) -> float:
@@ -70,13 +60,13 @@ class ScreenManager:
 
     def draw(self):       
         if self.current_view is not None:
-            self.current_view.draw(self.screen)  
+            self.current_view.draw()
 
-        self.gui_manager.draw_ui(self.screen)    
-        pygame.display.flip()
+        #self.gui_manager.draw_ui(self.screen)    
+        #pygame.display.flip()
 
 
-    def to_switch(self, state: str()):
+    def to_switch(self, state: str):
         if state == "Menu":
             self.current_view.hide()
             self.current_view = self.menu_view
@@ -90,6 +80,30 @@ class ScreenManager:
             self.current_view = self.game_over_view
             self.current_view.show()
 
+    def update_menu(self, scores: int, status : str):
+        if self.current_view == self.menu_view:
+            self.current_view.update_result(scores=scores, status=status)
+
+    def hide_all(self):
+        self.menu_view.hide()
+        self.game_over_view.hide()
+        self.game_view.hide()
+
+
+    def new_game(self, category: str, maked_word: str):
+        if self.current_view is self.game_view:
+            self.current_view.new_game(category=category, maked_word=maked_word)
+
+        self.game_over_view.reset_nickname_btn()
+
+
+    def update_result(self, scores: int, status: str):
+        if self.current_view is self.game_over_view:
+            return self.current_view.update_result(scores=scores, status=status)
+
+    def update_score_table(self, top_scores: list[str]):
+        if self.current_view is self.menu_view:
+            return self.current_view.update_score_table(top_scores=top_scores)
 
     def quit(self) -> None:
         pygame.quit()

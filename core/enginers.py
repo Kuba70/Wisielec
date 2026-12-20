@@ -26,7 +26,7 @@ class HangmanEngine:
         normalized = answer.strip().upper()
 
         if not self._guess_proces(normalized):
-            return False
+            return None
         
         find_word_idx = self._find_word_idx(normalized)
 
@@ -92,13 +92,16 @@ class HangmanEngine:
     
     def get_status(self) -> str:
         if self._is_won():
-            return "win"
+            return "Wygrana"
         if self._is_lose():
-            return "lost"
+            return "Przegrana"
         return None
 
     def get_masked_word(self):
         return "".join(
-            char if char in self.guessed_letters else "_" 
+            char if char in self.guessed_letters else "_ " 
             for char in self.secret_word
             )
+
+    def get_errors(self):
+        return self.max_live - self.lives_left

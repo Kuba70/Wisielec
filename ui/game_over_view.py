@@ -19,20 +19,19 @@ class GameOverView:
         self.ui_elements = list()
 
 
-    def build(self, scores: int, status: str):
+    def build(self):
         center_x = self.width // 2
        
 
-        styl_id = "@win_label" if status == "Wygrana" else "@loss_label"
         self.result_box = pygame_gui.elements.UILabel(
-            relative_rect=pygame.Rect((center_x - 100, 100), (211, 69)),
-            text=status,
+            relative_rect=pygame.Rect((center_x - 140, 100), (300, 69)),
+            text="",
             manager=self.gui_manager,
-            object_id=styl_id
+            object_id=None
         )
         self.score_box = pygame_gui.elements.UILabel(
-                relative_rect=pygame.Rect((center_x - 100, 200), (200, 50)),
-                text=f"Wynik: {scores}",
+                relative_rect=pygame.Rect((center_x - 140, 200), (300, 50)),
+                text="",
                 manager=self.gui_manager,
                 object_id="@category_label"
                 )
@@ -67,10 +66,26 @@ class GameOverView:
     def handle_event(self, event: pygame.event.Event):
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
             if event.ui_element == self.btn_ok:
-                return self.textbox_nick.get_text()
+                return "Menu", self.textbox_nick.get_text()
         if event.type == pygame.KEYDOWN:
             if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
-                return self.textbox_nick.get_text()
+                return "Menu", self.textbox_nick.get_text()
+
+    def update_result(self, scores: int, status: str):
+
+        styl_id = "@win_label" if status == "Wygrana" else "@loss_label"
+        self.result_box.set_text(status)
+        self.result_box.change_object_id(styl_id)
+        self.score_box.set_text(f"Twój wynik to : {scores}")
+
+    def reset_nickname_btn(self):
+        self.textbox_nick.set_text("")
+
+
+    def draw(self):
+        return None
+
+
 
 
         

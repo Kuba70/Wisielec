@@ -12,7 +12,7 @@ class GameView:
         self.screen = screen
         self.alph = set("AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ")
         self.hagman_drawer = HagmanDrawer()
-        self.category = None
+        self.category = ""
         self.maked_word = None
         self.word_font = pygame.font.SysFont("dejavusans", 42, bold=True)
         self.errors = 0
@@ -35,7 +35,8 @@ class GameView:
         )
         self._btn_letters()
 
-        self.category = pygame_gui.elements.UILabel(
+
+        self.category_label = pygame_gui.elements.UILabel(
             relative_rect= pygame.Rect((center_x - 230, 10), (400, 50)),
             text=self.category,
             manager=self.gui_manager,
@@ -49,7 +50,7 @@ class GameView:
         )
 
         self.ui_elements.append(self.btn_menu)
-        self.ui_elements.append(self.category)
+        self.ui_elements.append(self.category_label)
         self.ui_elements.append(self.letter_box)
     
     def _btn_letters(self):
@@ -78,11 +79,11 @@ class GameView:
                 return "Menu"  # <--- Trzeba to zrobic, ale nie mam pomyslu jak, trzeba przerobic UIapi metode hanle_event() pewnie
 
             if event.ui_element.text in self.letters_btn:
-                return event.ui_element.text
+                return "answer", event.ui_element.text
 
         if event.type == pygame.KEYDOWN:
             if event.unicode.upper() in self.letters_btn:
-                return event.unicode.upper()
+                return "answer",event.unicode.upper()
             
     def _draw_word(self):
         word_surface = self.word_font.render(
@@ -94,22 +95,22 @@ class GameView:
         word_rect = word_surface.get_rect(center=((self.width // 2), 330))
         self.screen.blit(word_surface, word_rect)
 
-    def update_state(self, maked_word : str(), last_letter: str(), errors: int, is_correct: bool):
+    def update_state(self, maked_word : str, last_letter: str, errors: int, is_correct: bool):
         self.maked_word = maked_word
         self.errors = errors
         self._mark_letter(last_letter, is_correct)
 
 
 
-    def _mark_letter(self, letter: str(), is_correct : bool):
+    def _mark_letter(self, letter: str, is_correct : bool):
 
-        btn = self.letters_btn[letter]
+        if is_correct is not None:
+            btn = self.letters_btn[letter]
+            new_class = "@btn_correct" if is_correct else "@btn_wrong"
+            btn.change_object_id(new_object_id=new_class)
 
-        new_class = "@btn_correct" if is_correct else "@btn_wrong"
-        btn.change_object_id(new_object_id=new_class)
-
-        btn.disable()
-        btn.rebuild()
+            btn.disable()
+            btn.rebuild()
 
     def reset_state(self):
         self.errors = 0 
@@ -122,7 +123,7 @@ class GameView:
             btn.enable()
             btn.rebuild()
 
-    def new_game(self, category: str(), maked_word: str()):
+    def new_game(self, category: str, maked_word: str):
         self.reset_state()
         self.category = category
         self.maked_word = maked_word
