@@ -103,5 +103,8 @@ class HangmanEngine:
             for char in self.secret_word
             )
 
+    def get_time(self):
+        return f"{(time.time() - self.start_time):.2f}"
+    
     def get_errors(self):
         return self.max_live - self.lives_left

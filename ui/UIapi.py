@@ -105,6 +105,10 @@ class ScreenManager:
         if self.current_view is self.menu_view:
             return self.current_view.update_score_table(top_scores=top_scores)
 
+    def update_time(self, time: float):
+        if self.current_view is self.game_view:
+            self.current_view.update_time(time=time)
+            
     def quit(self) -> None:
         pygame.quit()
 

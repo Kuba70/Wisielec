@@ -21,9 +21,10 @@ def main():
     ui.to_switch("Menu")
 
     running = True
+    time_on = False
     while running:
         time = ui.tick()
-
+        
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -40,15 +41,18 @@ def main():
 
                     ui.to_switch("Game")
                     ui.new_game(category=category, maked_word=maked_word)
+                    time_on = True
 
                     status = en.get_status()
                   
 
                 elif event_result == "Menu":
                     ui.to_switch("Menu")
+                    time_on = False
 
                 elif event_result == "GameOver":
                     ui.to_switch("GameOver")
+                    time_on = False
 
                 #obsluga odpowiedzi w game
 
@@ -62,13 +66,13 @@ def main():
                     maked_word = en.get_masked_word()
                     errors = en.get_errors()
                     ui.update_game(maked_word=maked_word, last_letter=answer, is_correct=is_correct, errors=errors)
-
+                    
                 if status is not None:
                     scores = en.calculate_score()
-                    print(scores)
-                  
+            
                     ui.to_switch("GameOver")
                     ui.update_result(status=status, scores=scores)
+                    time_on = False
     
                 
 
@@ -78,13 +82,19 @@ def main():
                     top_scores = db.top_winners()
                     ui.to_switch("Menu")
                     ui.update_score_table(top_scores=top_scores)
+
+                    time_on = False
                     status = None
+
                     
 
 
                 
 
-            
+        if time_on:
+            game_time = en.get_time()
+            ui.update_time(time=game_time)
+       
         ui.gui_manager.update(time)
         ui.screen.fill((20, 24, 30))
         ui.draw()

@@ -17,6 +17,7 @@ class GameView:
         self.word_font = pygame.font.SysFont("dejavusans", 42, bold=True)
         self.errors = 0
 
+        self.btn_time = None
         self.btn_menu = None  
         self.textbox_category = None
         self.letter_box  = None     
@@ -36,6 +37,13 @@ class GameView:
         self._btn_letters()
 
 
+        self.btn_time = pygame_gui.elements.UILabel(
+            relative_rect=pygame.Rect((center_x - 400, 10), (100, 50)),
+            text="",
+            manager=self.gui_manager,
+            object_id="@category_label"
+        )
+
         self.category_label = pygame_gui.elements.UILabel(
             relative_rect= pygame.Rect((center_x - 230, 10), (400, 50)),
             text=self.category,
@@ -49,6 +57,7 @@ class GameView:
             manager=self.gui_manager
         )
 
+        self.ui_elements.append(self.btn_time)
         self.ui_elements.append(self.btn_menu)
         self.ui_elements.append(self.category_label)
         self.ui_elements.append(self.letter_box)
@@ -127,6 +136,14 @@ class GameView:
         self.reset_state()
         self.category = category
         self.maked_word = maked_word
+        self._set_category()
+
+    def _set_category(self):
+        self.category_label.set_text(self.category)
+
+
+    def update_time(self, time: float):
+        self.btn_time.set_text(str(time))
 
     def show(self):
         for element in self.ui_elements:

@@ -80,7 +80,7 @@ class MenuView:
     def _draw_row(self, row_idx: int , row: set, styl_id: str):
 
         for c_idx, column in enumerate(row):
-            print(column)
+      
             btn = pygame_gui.elements.UILabel(
                 relative_rect=pygame.Rect(c_idx * 130, row_idx * 35, 130, 35),
                 text=str(column),
@@ -94,7 +94,7 @@ class MenuView:
     def _draw_unmutex_row(self, row_idx: int , row: set, styl_id: str):
     
         for c_idx, column in enumerate(row):
-            print(column)
+
             btn = pygame_gui.elements.UILabel(
                 relative_rect=pygame.Rect(c_idx * 130, row_idx * 35, 130, 35),
                 text=str(column),
@@ -134,7 +134,6 @@ class MenuView:
     def update_score_table(self, top_scores: list[str]):
         unpack_top_scores = self._unpacke_table(table=top_scores)
         for btn, col in zip(self.btn_score_list, unpack_top_scores):
-            print(col)
             btn.set_text(str(col))
 
 
