@@ -104,7 +104,7 @@ class HangmanEngine:
             )
 
     def get_time(self):
-        return f"{(time.time() - self.start_time):.2f}"
+        return f"{(time.time() - self.start_time):.1f}"
     
     def get_errors(self):
         return self.max_live - self.lives_left

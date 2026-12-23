@@ -16,6 +16,7 @@ class GameOverView:
         self.btn_ok = None
         self.result_box = None
         self.score_box = None
+        self.word_box = None
         self.ui_elements = list()
 
 
@@ -48,7 +49,15 @@ class GameOverView:
                 text="Zapisz",
                 manager= self.gui_manager
                 )
-        
+
+        self.word_box = pygame_gui.elements.UILabel(
+            relative_rect= pygame.Rect((center_x- 250, 400), (500, 50)),
+            text="",
+            manager=self.gui_manager,
+            object_id="@category_label"
+        )
+
+        self.ui_elements.append(self.word_box)
         self.ui_elements.append(self.score_box)
         self.ui_elements.append(self.result_box)
         self.ui_elements.append(self.textbox_nick)
@@ -71,12 +80,20 @@ class GameOverView:
             if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                 return "Menu", self.textbox_nick.get_text()
 
-    def update_result(self, scores: int, status: str):
+    def update_result(self, scores: int, status: str, word: str):
 
         styl_id = "@win_label" if status == "Wygrana" else "@loss_label"
         self.result_box.set_text(status)
         self.result_box.change_object_id(styl_id)
         self.score_box.set_text(f"Twój wynik to : {scores}")
+        self._upgrade_word(status=status, word=word)
+
+    def _upgrade_word(self, word, status):
+        if status == "Wygrana":
+            self.word_box.set_text("")
+
+        else:
+            self.word_box.set_text(f"Haslo to: {word}")
 
     def reset_nickname_btn(self):
         self.textbox_nick.set_text("")

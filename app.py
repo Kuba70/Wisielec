@@ -60,9 +60,7 @@ def main():
                     answer = event_result[1]
 
                     is_correct =en.guess(answer=answer)
-                    print(is_correct, word)
                     status = en.get_status()
-                    print(status)
                     maked_word = en.get_masked_word()
                     errors = en.get_errors()
                     ui.update_game(maked_word=maked_word, last_letter=answer, is_correct=is_correct, errors=errors)
@@ -71,7 +69,7 @@ def main():
                     scores = en.calculate_score()
             
                     ui.to_switch("GameOver")
-                    ui.update_result(status=status, scores=scores)
+                    ui.update_result(status=status, scores=scores, word=word)
                     time_on = False
     
                 

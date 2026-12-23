@@ -97,9 +97,9 @@ class ScreenManager:
         self.game_over_view.reset_nickname_btn()
 
 
-    def update_result(self, scores: int, status: str):
+    def update_result(self, scores: int, status: str, word : str):
         if self.current_view is self.game_over_view:
-            return self.current_view.update_result(scores=scores, status=status)
+            return self.current_view.update_result(scores=scores, status=status, word=word)
 
     def update_score_table(self, top_scores: list[str]):
         if self.current_view is self.menu_view:
